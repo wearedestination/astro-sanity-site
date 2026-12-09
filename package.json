@@ -1,7 +1,7 @@
 {
   "name": "@destination/astro-sanity-site",
-  "version": "0.1.0",
-  "description": "Astro integration with the build setup shared by Destination's Astro and Sanity sites on AWS Amplify.",
+  "version": "0.2.0",
+  "description": "Astro integration and build command with the setup shared by Destination's Astro and Sanity sites on AWS Amplify.",
   "keywords": [
     "astro",
     "astro-integration",
@@ -16,6 +16,9 @@
     "type": "git",
     "url": "git+https://github.com/wearedestination/astro-sanity-site.git"
   },
+  "bin": {
+    "amplify-redirects": "./dist/bin/amplify-redirects.mjs"
+  },
   "files": [
     "dist"
   ],
@@ -27,11 +30,11 @@
     }
   },
   "scripts": {
-    "build": "tsdown src/index.ts",
+    "build": "tsdown src/index.ts src/bin/amplify-redirects.ts",
     "check": "oxlint && oxfmt --check",
     "fix": "oxlint --fix && oxfmt",
     "type-check": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "npm run build && vitest run",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {

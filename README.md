@@ -1,7 +1,8 @@
 # Astro Sanity Site
 
 Astro integration with the build setup that Destination's Astro and Sanity sites share, for sites hosted on AWS
-Amplify. It adds these integrations, configured for those sites:
+Amplify, and a command that applies their redirects to the Amplify app (see [Redirects](#redirects)). The
+integration adds these integrations, configured for those sites:
 
 - [@sanity/astro](https://github.com/sanity-io/sanity-astro), reading `SANITY_PROJECT_ID` and `SANITY_DATASET`
   from the environment. It queries the API rather than the CDN, since publishing in Sanity triggers the build and
@@ -72,6 +73,36 @@ A `sitemap.filter` of the site's own applies alongside the `noindex` check.
 
 The package also exports `apiVersion`, the Sanity API version it queries, and `siteUrl()`, which works out the
 site's URL from the environment.
+
+## Redirects
+
+Amplify keeps redirects in the app's settings rather than reading a file, so `amplify-redirects` applies them from
+the build. It reads the site's own rules from a JSON file, in the form `aws amplify update-app --custom-rules`
+takes, and puts redirects between the site's hosts in front of them, from these environment variables:
+
+| Variable                                  | Redirect                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| `REDIRECT_HOST_FROM` / `REDIRECT_HOST_TO` | Between the domain and `www`, when the site is served on both            |
+| `REDIRECT_HOSTS`                          | From each of these comma-separated hosts to `SITE_HOST`                  |
+| `SITE_HOST`                               | From the branch's amplifyapp.com URL, unless `KEEP_BRANCH_DOMAIN` is set |
+
+`KEEP_BRANCH_DOMAIN` is for a site whose domain is set up before it launches while a staff sign-in gateway, which
+reaches the branch on its amplifyapp.com URL, serves it. Domain redirects use bare origins: Amplify appends the path
+itself and ignores a domain source that has one.
+
+Run it from `postBuild`, with the rules file's path relative to the app root:
+
+```yaml
+postBuild:
+  commands:
+    - pnpm exec amplify-redirects ../../amplify-redirects.json
+```
+
+It only updates the app from the production branch, `master` unless a second argument names another, since rules
+are app-wide. It sets them with the AWS CLI, which Amplify's build image has, using the app's service role, which
+needs `amplify:UpdateApp`. The rules last applied are kept in `.amplify-cache/redirects.json` beside the rules file,
+and the update is skipped when they haven't changed. Add that directory to the build spec's `cache.paths`, which
+are relative to the repository root.
 
 ## Contributing
 
