@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  noIndex?: boolean;
+}
+
+const { title, noIndex = false } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    {noIndex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  .used {
+    color: navy;
+  }
+
+  .unused-anywhere {
+    color: red;
+  }
+</style>

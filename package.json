@@ -1,0 +1,70 @@
+{
+  "name": "@destination/astro-sanity-site",
+  "version": "0.1.0",
+  "description": "Astro integration with the build setup shared by Destination's Astro and Sanity sites on AWS Amplify.",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "aws-amplify",
+    "sanity"
+  ],
+  "bugs": {
+    "url": "https://github.com/wearedestination/astro-sanity-site/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wearedestination/astro-sanity-site.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts",
+    "check": "oxlint && oxfmt --check",
+    "fix": "oxlint --fix && oxfmt",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@destination/astro-minify-html": "^0.1.1",
+    "@destination/astro-purge-css": "^1.1.2"
+  },
+  "devDependencies": {
+    "@destination/astro-sanity-preview": "^1.0.2",
+    "@destination/oxc-config": "^0.6.0",
+    "@sanity/astro": "^4.1.2",
+    "@sanity/client": "^8.18.0",
+    "@types/node": "^24.19.4",
+    "astro": "^7.4.14",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "tsdown": "^0.23.9",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@destination/astro-sanity-preview": "^1.0.2",
+    "@sanity/astro": "^4.0.0",
+    "astro": "^7.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18.0"
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
